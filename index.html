@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #4a4a4a;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            font-weight: bold;
+        }
+
+        .btn-next {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        .btn-next:hover {
+            background-color: #ff758f;
+            transform: scale(1.05);
+        }
+
+        .btn-no {
+            background-color: #f0f0f0;
+            color: #555;
+        }
+
+        .card {
+            border: 2px dashed #ffb3c1;
+            padding: 20px;
+            border-radius: 15px;
+            background-color: #fff0f3;
+            animation: popIn 0.5s ease-out;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .heart-icon {
+            font-size: 40px;
+            color: #ff4d6d;
+            margin-bottom: 10px;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.1); }
+            40% { transform: scale(1); }
+            60% { transform: scale(1.1); }
+            80% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="game-box">
+    <div id="content">
+        <div class="heart-icon">❤️</div>
+        <h1>Hey Handsome!</h1>
+        <p>I made a little quiz just for you. Are you ready to answer honestly?</p>
+        <div class="btn-container">
+            <button class="btn-next" onclick="nextStep(1)">Yes, absolutely!</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let step = 0;
+
+    const sequence = [
+        // Question 1
+        {
+            type: 'question',
+            text: 'Who is the absolute luckiest guy in the world to have the most amazing girlfriend ever?',
+            options: [
+                { text: 'Me, obviously!', action: 'next' },
+                { text: 'Still me!', action: 'next' }
+            ]
+        },
+        // Card 1
+        {
+            type: 'card',
+            text: '✨ <strong>You guessed right!</strong> ✨<br><br>But seriously, I just wanted to remind you that you are the most precious person to me. Everything is brighter when you are around.'
+        },
+        // Question 2
+        {
+            type: 'question',
+            text: 'Do you think about me as much as I think about you? (Hint: I think about you 24/7)',
+            options: [
+                { text: 'Yes, even more!', action: 'next' },
+                { text: 'No...', action: 'run' } // This button will try to run away or trigger next anyway
+            ]
+        },
+        // Card 2
+        {
+            type: 'card',
+            text: '🧸 <strong>Just so you know...</strong> 🧸<br><br>I literally cannot imagine my life without you now. I can\'t even fully explain how much I love you. It\'s crazy how in this incredibly short period of time, I got so deeply attached to you.'
+        },
+        // Question 3
+        {
+            type: 'question',
+            text: 'Final question: Who has the prettiest smile and the finest face in the universe?',
+            options: [
+                { text: 'Def me 😎', action: 'next' },
+                { text: 'Let me think... me!', action: 'next' }
+            ]
+        },
+        // Card 3
+        {
+            type: 'card',
+            text: '👑 <strong>The Ultimate Truth:</strong> 👑<br><br>You are hands down the most handsome man for me in this whole entire world. No competition. Period. I love you to pieces! 💖'
+        }
+    ];
+
+    function nextStep(choice) {
+        if (choice === 'run') {
+            alert("Wrong answer! I know you love me, try again! 😉");
+            return;
+        }
+
+        step++;
+        if (step <= sequence.length) {
+            renderStep(sequence[step - 1]);
+        }
+    }
+
+    function renderStep(data) {
+        const contentDiv = document.getElementById('content');
+        
+        if (data.type === 'question') {
+            let buttonsHtml = '';
+            data.options.forEach(opt => {
+                buttonsHtml += `<button class="${opt.action === 'run' ? 'btn-no' : 'btn-next'}" onclick="nextStep('${opt.action}')">${opt.text}</button>`;
+            });
+
+            contentDiv.innerHTML = `
+                <div class="heart-icon">❓</div>
+                <h1>Question Time!</h1>
+                <p>${data.text}</p>
+                <div class="btn-container">${buttonsHtml}</div>
+            `;
+        } else if (data.type === 'card') {
+            contentDiv.innerHTML = `
+                <div class="card">
+                    <div class="heart-icon">💖</div>
+                    <p>${data.text}</p>
+                </div>
+                <div class="btn-container">
+                    <button class="btn-next" onclick="nextStep('next')">Continue 🥰</button>
+                </div>
+            `;
+        }
+    }
+</script>
+
+</body>
+</html>
